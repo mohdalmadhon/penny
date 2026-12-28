@@ -1,0 +1,18 @@
+<dialog
+	#dialog
+	class="confirm-dialog"
+	aria-labelledby="confirm-dialog-heading"
+	(cancel)="$event.preventDefault(); cancel()"
+	(click)="onBackdropClick($event)"
+>
+	<div class="confirm-dialog__content">
+		<h2 id="confirm-dialog-heading">{{ heading }}</h2>
+		<ng-content></ng-content>
+		<div class="confirm-dialog__buttons">
+			<button type="button" class="confirm-dialog__cancel" (click)="cancel()">{{ cancelLabel }}</button>
+			<button type="button" class="confirm-dialog__confirm" [class.confirm-dialog__confirm--danger]="danger" (click)="confirm()">
+				{{ confirmLabel }}
+			</button>
+		</div>
+	</div>
+</dialog>

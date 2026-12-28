@@ -42,6 +42,11 @@ export class CrListComponent implements OnInit {
 		}
 	}
 
+	updateRow(updated: CrSummary): void {
+		const data = this.state.data?.map((cr) => (cr.id === updated.id ? updated : cr)) ?? null;
+		this.state = { ...this.state, data };
+	}
+
 	onFilterChange(value: string): void {
 		this.statusFilter = value as CrStatus | 'ALL';
 	}

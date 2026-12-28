@@ -72,8 +72,13 @@
 
 		<!-- Actions -->
 		<section class="cr-actions" [class.cr-actions--pending]="canApprove">
-			<p *ngIf="actionError" class="cr-actions__error" role="alert">{{ actionError }}</p>
-			<p *ngIf="!canApprove" class="cr-actions__hint">{{ i18n.t(cr.status === 'PENDING_APPROVAL' ? 'readOnly' : 'noAction') }}</p>
+			<p *ngIf="actionError" class="cr-actions__error" role="alert">{{ i18n.t('actionFailed') }} {{ actionError }}</p>
+			<p *ngIf="completedAction" class="cr-actions__success" role="status">
+				{{ i18n.t(completedAction === 'approve' ? 'approved' : 'rejected') }}
+			</p>
+			<p *ngIf="!canApprove && !completedAction" class="cr-actions__hint">
+				{{ i18n.t(cr.status === 'PENDING_APPROVAL' ? 'readOnly' : 'noAction') }}
+			</p>
 
 			<div class="cr-actions__reject" *ngIf="canReject">
 				<label for="reject-reason">{{ i18n.t('rejectReason') }}</label>
@@ -87,6 +92,7 @@
 					[attr.aria-invalid]="showReasonError"
 					[attr.maxlength]="reasonLimit"
 					[placeholder]="i18n.t('reasonPlaceholder')"
+					[readonly]="submitting"
 					[formControl]="rejectControl"
 				></textarea>
 				<div class="cr-actions__reason-footer">
@@ -105,20 +111,40 @@
 			</div>
 
 			<div class="cr-actions__buttons">
-				<button type="button" class="cr-actions__approve" [disabled]="!canApprove || submitting" (click)="approve()">
-					{{ i18n.t('approve') }}
+				<button type="button" class="cr-actions__approve" [disabled]="!canApprove || submitting" (click)="askToConfirm('approve')">
+					{{ i18n.t(pendingAction === 'approve' ? 'approving' : 'approve') }}
 				</button>
 				<span *ngIf="canReject" class="cr-actions__reject-wrap" (click)="rejectControl.markAsTouched()">
 					<button
 						type="button"
 						class="cr-actions__reject-btn"
 						[disabled]="!canReject || submitting || rejectControl.invalid"
-						(click)="reject()"
+						(click)="askToConfirm('reject')"
 					>
-						{{ i18n.t('reject') }}
+						{{ i18n.t(pendingAction === 'reject' ? 'rejecting' : 'reject') }}
 					</button>
 				</span>
 			</div>
 		</section>
+
+		<app-confirm-dialog
+			*ngIf="confirmingAction"
+			[heading]="i18n.t(confirmingAction === 'approve' ? 'confirmApprove' : 'confirmReject')"
+			[confirmLabel]="i18n.t(confirmingAction)"
+			[cancelLabel]="i18n.t('cancel')"
+			[danger]="confirmingAction === 'reject'"
+			(confirmed)="confirmAction()"
+			(cancelled)="confirmingAction = undefined"
+		>
+			<p class="confirm-dialog__request">
+				<bdi>{{ cr.title }}</bdi>
+				<bdi dir="ltr">{{ fmt(cr.baselineTotal) }} → {{ fmt(cr.newTotal) }}</bdi>
+			</p>
+			<p *ngIf="confirmingAction === 'reject'" class="confirm-dialog__reason">
+				<span>{{ i18n.t('rejectReason') }}</span>
+				<bdi>{{ rejectControl.value.trim() }}</bdi>
+			</p>
+			<p class="confirm-dialog__note">{{ i18n.t('confirmNote') }}</p>
+		</app-confirm-dialog>
 	</ng-container>
 </section>
