@@ -4,6 +4,7 @@ import { CrApiService } from '../../api/cr-api.service';
 import { SessionService } from '../../session/session.service';
 import { CrStatus, CrSummary } from '../../models/cr.models';
 import { idle, loading, ViewState } from '../../common/view-state';
+import { formatMoney } from '../../common/money.util';
 
 /**
  * Change Request LIST page. Loads the caller's CRs and renders loading / loaded / empty / error
@@ -51,5 +52,10 @@ export class CrListComponent implements OnInit {
 			return rows;
 		}
 		return rows.filter((cr) => cr.status === this.statusFilter);
+	}
+
+	formatDelta(cr: CrSummary): string {
+		const sign = cr.delta > 0 ? '+': cr.delta < 0 ? '-': '';
+		return (sign + formatMoney(Math.abs(cr.delta), cr.currency));
 	}
 }

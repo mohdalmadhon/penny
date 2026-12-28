@@ -24,7 +24,7 @@
 				<th>ID</th>
 				<th>Title</th>
 				<th>Status</th>
-				<th>Delta</th>
+				<th></th>
 			</tr>
 		</thead>
 		<tbody>
@@ -32,11 +32,11 @@
 				<td>{{ cr.id }}</td>
 				<td>{{ cr.title }}</td>
 				<td><span class="cr-status" [attr.data-status]="cr.status">{{ cr.status }}</span></td>
-				<td>{{ cr.delta }}</td>
+				<td>{{ formatDelta(cr) }}</td>
 			</tr>
 		</tbody>
 	</table>
-	
+
 	<p *ngIf="state.status === 'loaded' && visibleRows.length === 0" class="cr-list__no-match" role="status">
 		No change requests with this status
 	</p>
