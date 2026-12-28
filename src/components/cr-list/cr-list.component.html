@@ -36,4 +36,8 @@
 			</tr>
 		</tbody>
 	</table>
+	
+	<p *ngIf="state.status === 'loaded' && visibleRows.length === 0" class="cr-list__no-match" role="status">
+		No change requests with this status
+	</p>
 </section>

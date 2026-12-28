@@ -16,6 +16,10 @@
   - **fix** now it filter by status or return all if selected
 -
 
+### Features Added
+- **Message when the filter has no results** (`src/components/cr-list/cr-list.component.html`)
+  - Shows "No change requests with this status" instead of an empty table.
+
 ## 2. Component & state model
 <!-- The screens, the view-state each component exposes, and how data flows from the mock API into the
 template. -->
