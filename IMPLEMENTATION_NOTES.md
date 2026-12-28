@@ -4,8 +4,12 @@
 > instructions before submitting.
 
 ## 1. What I changed
-<!-- Grouped by task: bugs fixed and features implemented (component + template). -->
 
+### Bugs fixed
+
+- **Diff showed changed items as "unchanged"** (`src/components/diff.util.ts`)
+  - **Cause:** `computeDiff` only checked if the price had changed.
+  - **Fix:** it now checks both the price and the quantity.
 -
 
 ## 2. Component & state model

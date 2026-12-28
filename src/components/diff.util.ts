@@ -27,9 +27,12 @@ export function computeDiff(baseline: LineItem[], proposed: LineItem[]): DiffRow
 			rows.push({ sku: b.sku, kind: 'removed', baseline: b });
 			continue;
 		}
-		const changed = b.unitPrice !== p.unitPrice;
+
+		// detect if quantity or price changes
+		const changed = (b.unitPrice !== p.unitPrice) || (b.quantity !== p.quantity);
 		rows.push({ sku: b.sku, kind: changed ? 'changed' : 'unchanged', baseline: b, proposed: p });
 	}
+
 	for (const p of proposed) {
 		if (!baselineBySku.has(p.sku)) {
 			rows.push({ sku: p.sku, kind: 'added', proposed: p });
