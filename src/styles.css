@@ -476,7 +476,6 @@ app-cr-detail {
 .cr-timeline__list {
 	--stage: var(--navy);
 	--stage-ring: #d8d0c2;
-	--stage-text: var(--navy);
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -513,45 +512,32 @@ app-cr-detail {
 .cr-timeline__list[data-status='PENDING_APPROVAL'] {
 	--stage: var(--amber);
 	--stage-ring: var(--amber-soft);
-	--stage-text: #5c4000;
 }
 .cr-timeline__list[data-status='APPROVED'],
 .cr-timeline__list[data-status='APPLIED'] {
 	--stage: var(--teal);
 	--stage-ring: #cce0e0;
-	--stage-text: #004d50;
 }
 .cr-timeline__list[data-status='REJECTED'],
 .cr-timeline__list[data-status='CANCELLED'] {
 	--stage: var(--burgundy);
 	--stage-ring: #ecd0d6;
-	--stage-text: var(--burgundy);
 }
 .cr-timeline__entry--current::before {
 	background: var(--stage);
 	box-shadow: 0 0 0 5px var(--stage-ring);
 }
-.cr-timeline__stage {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 0.2rem 0.6rem;
-}
 .cr-timeline__action {
-	font-weight: 600;
-}
-.cr-timeline__current {
-	padding: 0.1rem 0.6rem;
-	border-radius: 999px;
-	background: var(--stage-ring);
-	color: var(--stage-text);
-	font-size: 0.75rem;
 	font-weight: 600;
 }
 .cr-timeline__by,
 .cr-timeline__at {
 	font-size: 0.85rem;
 	color: var(--muted);
+}
+.cr-timeline__by {
+	color: var(--navy);
+	font-weight: 700;
 }
 .cr-timeline__note {
 	flex-basis: 100%;
@@ -886,7 +872,7 @@ app-cr-detail {
 		grid-column: 2;
 		grid-row: 2 / span 2;
 	}
-	.cr-timeline__stage {
+	.cr-timeline__action {
 		flex-basis: 100%;
 	}
 }

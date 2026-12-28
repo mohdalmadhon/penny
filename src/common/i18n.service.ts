@@ -3,6 +3,8 @@ import { CrStatus } from '../models/cr.models';
 
 export type Lang = 'en' | 'ar';
 
+const LANG_KEY = 'cr-review.lang';
+
 const en = {
 	pageTitle: 'Change Request Review',
 	switchLanguage: 'العربية',
@@ -27,12 +29,11 @@ const en = {
 	before: 'Before',
 	after: 'After',
 	timeline: 'Timeline',
-	current: 'Current',
 	approve: 'Approve',
 	reject: 'Reject',
 	yourDecision: 'Your decision',
 	approveHelp: 'Accept these changes to the agreement.',
-	rejectHelp: "Turn down these changes. You'll be asked for a reason.",
+	rejectHelp: "Turn down these changes.",
 	confirmApprove: 'Approve this request?',
 	confirmReject: 'Reject this request?',
 	confirmNote: "You can't undo this.",
@@ -75,12 +76,11 @@ const ar: Record<TextKey, string> = {
 	before: 'قبل',
 	after: 'بعد',
 	timeline: 'السجل الزمني',
-	current: 'الحالي',
 	approve: 'موافقة',
 	reject: 'رفض',
 	yourDecision: 'قرارك',
 	approveHelp: 'قبول هذه التغييرات على الاتفاقية.',
-	rejectHelp: 'عدم قبول هذه التغييرات. سيُطلب منك ذكر السبب.',
+	rejectHelp: 'عدم قبول هذه التغييرات.',
 	confirmApprove: 'هل تريد الموافقة على هذا الطلب؟',
 	confirmReject: 'هل تريد رفض هذا الطلب؟',
 	confirmNote: 'لا يمكنك التراجع عن هذا الإجراء.',
@@ -124,7 +124,11 @@ const arCodes: Record<string, string> = {
 
 @Injectable({ providedIn: 'root' })
 export class I18nService {
-	lang: Lang = 'en';
+	lang: Lang = this.readSavedLang();
+
+	constructor() {
+		this.applyToDocument();
+	}
 
 	get isRtl(): boolean {
 		return this.lang === 'ar';
@@ -135,12 +139,33 @@ export class I18nService {
 	}
 
 	code(value: string): string {
-		return this.lang === 'ar' ? arCodes[value] ?? value : value;
+		return this.lang === 'ar' ? arCodes[value] ?? value : value.replace(/_/g, ' ');
 	}
 
 	toggle(): void {
 		this.lang = this.lang === 'en' ? 'ar' : 'en';
+		this.applyToDocument();
+		this.saveLang();
+	}
+
+	private applyToDocument(): void {
 		document.documentElement.lang = this.lang;
 		document.documentElement.dir = this.isRtl ? 'rtl' : 'ltr';
+	}
+
+	private readSavedLang(): Lang {
+		try {
+			return localStorage.getItem(LANG_KEY) === 'ar' ? 'ar' : 'en';
+		} catch {
+			return 'en';
+		}
+	}
+
+	private saveLang(): void {
+		try {
+			localStorage.setItem(LANG_KEY, this.lang);
+		} catch {
+			return;
+		}
 	}
 }

@@ -67,13 +67,12 @@
 					[class.cr-timeline__entry--current]="last"
 					[attr.aria-current]="last ? 'step' : null"
 				>
-					<div class="cr-timeline__stage">
-						<span class="cr-timeline__action">{{ i18n.code(entry.action) }}</span>
-						<span *ngIf="last" class="cr-timeline__current">{{ i18n.t('current') }}</span>
-					</div>
+					<span class="cr-timeline__action">{{ i18n.code(entry.action) }}</span>
 					<span class="cr-timeline__by">{{ entry.byUserId }}</span>
 					<time class="cr-timeline__at" dir="ltr" [attr.datetime]="entry.at">{{ entry.at | date : 'd MMM y, h:mm a' }}</time>
-					<span *ngIf="entry.note" class="cr-timeline__note"><bdi>{{ entry.note }}</bdi></span>
+					<span *ngIf="entry.note" class="cr-timeline__note"
+						><bdi>{{ entry.note }}</bdi></span
+					>
 				</li>
 			</ol>
 		</section>
