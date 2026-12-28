@@ -14,6 +14,19 @@
 				<bdi dir="ltr">{{ fmt(cr.baselineTotal) }} → {{ fmt(cr.newTotal) }}</bdi>
 				<strong class="cr-detail__delta" dir="ltr">(Δ {{ fmt(cr.delta) }})</strong>
 			</p>
+			<div
+				*ngIf="stepIndex >= 0"
+				class="cr-progress"
+				role="img"
+				[attr.aria-label]="i18n.t('status') + ': ' + (stepIndex + 1) + ' / ' + steps.length"
+			>
+				<span
+					*ngFor="let step of steps; let i = index"
+					class="cr-progress__step"
+					[class.cr-progress__step--done]="i < stepIndex"
+					[class.cr-progress__step--current]="i === stepIndex"
+				></span>
+			</div>
 		</header>
 
 		<!-- Diff / preview panel -->
@@ -59,7 +72,7 @@
 		</section>
 
 		<!-- Actions -->
-		<section class="cr-actions">
+		<section class="cr-actions" [class.cr-actions--pending]="canApprove">
 			<p *ngIf="actionError" class="cr-actions__error" role="alert">{{ actionError }}</p>
 			<p *ngIf="!canApprove" class="cr-actions__hint">{{ i18n.t(cr.status === 'PENDING_APPROVAL' ? 'readOnly' : 'noAction') }}</p>
 
