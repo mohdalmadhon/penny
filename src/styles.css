@@ -474,6 +474,9 @@ app-cr-detail {
 	background: var(--burgundy-tint);
 }
 .cr-timeline__list {
+	--stage: var(--navy);
+	--stage-ring: #d8d0c2;
+	--stage-text: var(--navy);
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -506,7 +509,43 @@ app-cr-detail {
 	width: 2px;
 	background: #99bfc1;
 }
+.cr-timeline__list[data-status='SUBMITTED'],
+.cr-timeline__list[data-status='PENDING_APPROVAL'] {
+	--stage: var(--amber);
+	--stage-ring: var(--amber-soft);
+	--stage-text: #5c4000;
+}
+.cr-timeline__list[data-status='APPROVED'],
+.cr-timeline__list[data-status='APPLIED'] {
+	--stage: var(--teal);
+	--stage-ring: #cce0e0;
+	--stage-text: #004d50;
+}
+.cr-timeline__list[data-status='REJECTED'],
+.cr-timeline__list[data-status='CANCELLED'] {
+	--stage: var(--burgundy);
+	--stage-ring: #ecd0d6;
+	--stage-text: var(--burgundy);
+}
+.cr-timeline__entry--current::before {
+	background: var(--stage);
+	box-shadow: 0 0 0 5px var(--stage-ring);
+}
+.cr-timeline__stage {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.2rem 0.6rem;
+}
 .cr-timeline__action {
+	font-weight: 600;
+}
+.cr-timeline__current {
+	padding: 0.1rem 0.6rem;
+	border-radius: 999px;
+	background: var(--stage-ring);
+	color: var(--stage-text);
+	font-size: 0.75rem;
 	font-weight: 600;
 }
 .cr-timeline__by,
@@ -518,7 +557,7 @@ app-cr-detail {
 	flex-basis: 100%;
 }
 .cr-actions--pending {
-	box-shadow: inset 0 0 0 2px var(--amber);
+	box-shadow: inset 0 0 0 2px var(--blue-panel);
 }
 .cr-actions__error,
 .cr-actions__success {
@@ -598,16 +637,28 @@ app-cr-detail {
 	color: var(--burgundy);
 	font-weight: 600;
 }
-.cr-actions__reject-wrap {
-	display: inline-flex;
-	cursor: not-allowed;
+.cr-actions__options {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 1rem;
 }
-.cr-actions__reject-btn:disabled {
-	pointer-events: none;
-}
-.cr-actions__buttons {
+.cr-actions__option {
 	display: flex;
-	gap: 0.75rem;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1rem;
+}
+.cr-actions__option p {
+	margin: 0;
+}
+.cr-actions--pending .cr-actions__option {
+	padding: 1.1rem;
+	border-radius: 14px;
+	background: var(--teal-tint);
+}
+.cr-actions--pending .cr-actions__option--reject {
+	background: var(--burgundy-tint);
 }
 .cr-actions__approve {
 	background: var(--teal);
@@ -616,17 +667,15 @@ app-cr-detail {
 	background: #004d50;
 }
 .cr-actions__reject-btn {
-	background: #fff;
-	color: var(--burgundy);
-	box-shadow: inset 0 0 0 1.5px var(--burgundy);
+	background: var(--burgundy);
 }
 .cr-actions__reject-btn:hover:enabled {
-	background: var(--burgundy-tint);
+	background: #a1193e;
 }
 
 .confirm-dialog {
 	box-sizing: border-box;
-	width: min(460px, calc(100vw - 2rem));
+	width: min(640px, calc(100vw - 2rem));
 	padding: 0;
 	border: 0;
 	border-radius: 20px;
@@ -636,17 +685,19 @@ app-cr-detail {
 	background: rgba(32, 45, 60, 0.6);
 }
 .confirm-dialog__content {
-	padding: 1.5rem;
+	padding: clamp(1.25rem, 4vw, 2.25rem);
 }
 .confirm-dialog h2 {
-	margin-bottom: 1rem;
-	font-size: 1.3rem;
+	margin-bottom: 1.25rem;
+	font-size: 1.6rem;
+}
+.confirm-dialog .cr-actions__reason {
+	height: 160px;
 }
 .confirm-dialog p {
 	margin: 0 0 1rem;
 }
-.confirm-dialog__request,
-.confirm-dialog__reason {
+.confirm-dialog__request {
 	display: grid;
 	gap: 0.25rem;
 	padding: 0.8rem 1rem;
@@ -657,14 +708,8 @@ app-cr-detail {
 .confirm-dialog__request bdi:first-child {
 	font-weight: 600;
 }
-.confirm-dialog__reason {
-	max-height: 30vh;
-	overflow-y: auto;
-	background: var(--burgundy-tint);
-}
-.confirm-dialog__reason span {
-	font-size: 0.85rem;
-	color: var(--burgundy);
+.confirm-dialog .cr-actions__reason-error {
+	margin: 0;
 }
 .confirm-dialog__note {
 	color: var(--muted);
@@ -812,11 +857,11 @@ app-cr-detail {
 		font-size: 0.8rem;
 		color: var(--muted);
 	}
-	.cr-actions__buttons > * {
-		flex: 1;
+	.cr-actions__options {
+		grid-template-columns: minmax(0, 1fr);
 	}
-	.cr-actions__reject-btn {
-		flex: 1;
+	.cr-actions__option button {
+		width: 100%;
 	}
 }
 
@@ -841,7 +886,7 @@ app-cr-detail {
 		grid-column: 2;
 		grid-row: 2 / span 2;
 	}
-	.cr-timeline__action {
+	.cr-timeline__stage {
 		flex-basis: 100%;
 	}
 }

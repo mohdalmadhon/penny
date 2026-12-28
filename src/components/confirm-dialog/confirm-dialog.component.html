@@ -3,7 +3,7 @@
 	class="confirm-dialog"
 	aria-labelledby="confirm-dialog-heading"
 	(cancel)="$event.preventDefault(); cancel()"
-	(click)="onBackdropClick($event)"
+	(mousedown)="onBackdropPress($event)"
 >
 	<div class="confirm-dialog__content">
 		<h2 id="confirm-dialog-heading">{{ heading }}</h2>

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CrApiService } from '../../api/cr-api.service';
@@ -27,6 +27,7 @@ type CrAction = 'approve' | 'reject';
 export class CrDetailComponent implements OnInit, OnChanges {
 	@Input() id!: string;
 	@Output() changed = new EventEmitter<CrDetail>();
+	@ViewChild('reasonBox') private readonly reasonBox?: ElementRef<HTMLTextAreaElement>;
 
 	state: ViewState<CrDetail> = idle();
 	readonly steps: CrStatus[] = ['DRAFT', 'SUBMITTED', 'PENDING_APPROVAL', 'APPROVED', 'APPLIED'];
@@ -109,8 +110,17 @@ export class CrDetailComponent implements OnInit, OnChanges {
 
 	askToConfirm(action: CrAction): void {
 		if (!this.canApprove || this.submitting) return;
-		if (action === 'reject' && this.rejectControl.invalid) return;
 		this.confirmingAction = action;
+	}
+
+	cancelConfirm(): void {
+		this.confirmingAction = undefined;
+		this.rejectControl.markAsUntouched();
+	}
+
+	showMissingReason(): void {
+		this.rejectControl.markAsTouched();
+		this.reasonBox?.nativeElement.focus();
 	}
 
 	async confirmAction(): Promise<void> {

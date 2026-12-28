@@ -10,7 +10,9 @@ export class ConfirmDialogComponent implements AfterViewInit {
 	@Input() confirmLabel = '';
 	@Input() cancelLabel = '';
 	@Input() danger = false;
+	@Input() canConfirm = true;
 	@Output() confirmed = new EventEmitter<void>();
+	@Output() blocked = new EventEmitter<void>();
 	@Output() cancelled = new EventEmitter<void>();
 	@ViewChild('dialog') private readonly dialog!: ElementRef<HTMLDialogElement>;
 
@@ -19,6 +21,10 @@ export class ConfirmDialogComponent implements AfterViewInit {
 	}
 
 	confirm(): void {
+		if (!this.canConfirm) {
+			this.blocked.emit();
+			return;
+		}
 		this.dialog.nativeElement.close?.();
 		this.confirmed.emit();
 	}
@@ -28,7 +34,7 @@ export class ConfirmDialogComponent implements AfterViewInit {
 		this.cancelled.emit();
 	}
 
-	onBackdropClick(event: MouseEvent): void {
+	onBackdropPress(event: MouseEvent): void {
 		if (event.target === this.dialog.nativeElement) this.cancel();
 	}
 }
