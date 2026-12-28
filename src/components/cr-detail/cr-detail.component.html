@@ -65,7 +65,7 @@
 				<li *ngFor="let entry of timeline" class="cr-timeline__entry">
 					<span class="cr-timeline__action">{{ i18n.code(entry.action) }}</span>
 					<span class="cr-timeline__by">{{ entry.byUserId }}</span>
-					<time class="cr-timeline__at" dir="ltr" [attr.datetime]="entry.at">{{ entry.at | date : 'yyyy-MM-dd HH:mm' : 'UTC' }} UTC</time>
+					<time class="cr-timeline__at" dir="ltr" [attr.datetime]="entry.at">{{ entry.at | date : 'd MMM y, h:mm a' }}</time>
 					<span *ngIf="entry.note" class="cr-timeline__note" dir="auto">{{ entry.note }}</span>
 				</li>
 			</ol>
@@ -77,28 +77,48 @@
 			<p *ngIf="!canApprove" class="cr-actions__hint">{{ i18n.t(cr.status === 'PENDING_APPROVAL' ? 'readOnly' : 'noAction') }}</p>
 
 			<div class="cr-actions__reject" *ngIf="canReject">
-				<label>
-					{{ i18n.t('rejectReason') }}
-					<textarea class="cr-actions__reason" rows="2" dir="auto" [formControl]="rejectControl"></textarea>
-				</label>
-				<p *ngIf="rejectControl.invalid && rejectControl.touched" class="cr-actions__reason-error" role="alert">
-					{{ i18n.t('reasonRequired') }}
-				</p>
+				<label for="reject-reason">{{ i18n.t('rejectReason') }}</label>
+				<textarea
+					id="reject-reason"
+					class="cr-actions__reason"
+					dir="auto"
+					aria-required="true"
+					aria-describedby="reject-reason-error reject-reason-counter"
+					[class.cr-actions__reason--invalid]="showReasonError"
+					[attr.aria-invalid]="showReasonError"
+					[attr.maxlength]="reasonLimit"
+					[placeholder]="i18n.t('reasonPlaceholder')"
+					[formControl]="rejectControl"
+				></textarea>
+				<div class="cr-actions__reason-footer">
+					<p *ngIf="showReasonError" id="reject-reason-error" class="cr-actions__reason-error" role="alert">
+						{{ i18n.t('reasonRequired') }}
+					</p>
+					<span
+						id="reject-reason-counter"
+						class="cr-actions__counter"
+						dir="ltr"
+						[class.cr-actions__counter--full]="rejectControl.value.length >= reasonLimit"
+					>
+						{{ rejectControl.value.length }} / {{ reasonLimit }}
+					</span>
+				</div>
 			</div>
 
 			<div class="cr-actions__buttons">
 				<button type="button" class="cr-actions__approve" [disabled]="!canApprove || submitting" (click)="approve()">
 					{{ i18n.t('approve') }}
 				</button>
-				<button
-					*ngIf="canReject"
-					type="button"
-					class="cr-actions__reject-btn"
-					[disabled]="!canReject || submitting || rejectControl.invalid"
-					(click)="reject()"
-				>
-					{{ i18n.t('reject') }}
-				</button>
+				<span *ngIf="canReject" class="cr-actions__reject-wrap" (click)="rejectControl.markAsTouched()">
+					<button
+						type="button"
+						class="cr-actions__reject-btn"
+						[disabled]="!canReject || submitting || rejectControl.invalid"
+						(click)="reject()"
+					>
+						{{ i18n.t('reject') }}
+					</button>
+				</span>
 			</div>
 		</section>
 	</ng-container>

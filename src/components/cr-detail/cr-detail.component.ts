@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CrApiService } from '../../api/cr-api.service';
 import { SessionService } from '../../session/session.service';
 import { CrDetail, CrStatus, TimelineEntry } from '../../models/cr.models';
@@ -27,8 +27,11 @@ export class CrDetailComponent implements OnInit, OnChanges {
 	readonly steps: CrStatus[] = ['DRAFT', 'SUBMITTED', 'PENDING_APPROVAL', 'APPROVED', 'APPLIED'];
 	submitting = false;
 	actionError?: string;
-	// TODO: add validation so the form is invalid until a reason is entered.
-	rejectControl = new FormControl('', { nonNullable: true });
+	readonly reasonLimit = 300;
+	rejectControl = new FormControl('', {
+		nonNullable: true,
+		validators: [Validators.required, Validators.pattern(/\S/), Validators.maxLength(this.reasonLimit)],
+	});
 
 	constructor(private readonly api: CrApiService, private readonly session: SessionService, public readonly i18n: I18nService) {}
 
@@ -63,6 +66,10 @@ export class CrDetailComponent implements OnInit, OnChanges {
 
 	get stepIndex(): number {
 		return this.detail ? this.steps.indexOf(this.detail.status) : -1;
+	}
+
+	get showReasonError(): boolean {
+		return this.rejectControl.invalid && this.rejectControl.touched;
 	}
 
 	get diff(): DiffRow[] {
