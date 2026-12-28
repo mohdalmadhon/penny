@@ -10,6 +10,10 @@
 - **Diff showed changed items as "unchanged"** (`src/components/diff.util.ts`)
   - **Cause:** `computeDiff` only checked if the price had changed.
   - **Fix:** it now checks both the price and the quantity.
+
+- **List Filter does work now** (`src/components/cr-list/cr-list-component.ts`)
+  - **Cause** `visibleRows` function always returned all the rows avilable
+  - **fix** now it filter by status or return all if selected
 -
 
 ## 2. Component & state model
