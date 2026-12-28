@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { CrApiService } from '../../api/cr-api.service';
@@ -8,6 +8,7 @@ import { idle, loading, ViewState } from '../../common/view-state';
 import { computeDiff, DiffRow } from '../diff.util';
 import { formatMoney } from '../../common/money.util';
 import { canApprovePolicy } from '../../common/permissions';
+import { I18nService } from '../../common/i18n.service';
 /**
  * Change Request DETAIL page: loads a CR and renders the diff/preview, the approval timeline, and
  * permission-aware Approve/Reject actions. `load`, the diff binding, and the template skeleton are
@@ -19,7 +20,7 @@ import { canApprovePolicy } from '../../common/permissions';
 	imports: [CommonModule, ReactiveFormsModule],
 	templateUrl: './cr-detail.component.html',
 })
-export class CrDetailComponent implements OnInit {
+export class CrDetailComponent implements OnInit, OnChanges {
 	@Input() id!: string;
 
 	state: ViewState<CrDetail> = idle();
@@ -28,19 +29,29 @@ export class CrDetailComponent implements OnInit {
 	// TODO: add validation so the form is invalid until a reason is entered.
 	rejectControl = new FormControl('', { nonNullable: true });
 
-	constructor(private readonly api: CrApiService, private readonly session: SessionService) {}
+	constructor(private readonly api: CrApiService, private readonly session: SessionService, public readonly i18n: I18nService) {}
 
 	ngOnInit(): void {
 		void this.load();
 	}
 
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes['id'] && !changes['id'].firstChange) {
+			this.rejectControl.reset();
+			void this.load();
+		}
+	}
+
 	async load(): Promise<void> {
+		const id = this.id;
 		this.state = loading();
 		this.actionError = undefined;
 		try {
-			const detail = await this.api.getChangeRequest(this.session.user, this.id);
+			const detail = await this.api.getChangeRequest(this.session.user, id);
+			if (id !== this.id) return;
 			this.state = { status: 'loaded', data: detail };
 		} catch (err) {
+			if (id !== this.id) return;
 			this.state = { status: 'error', data: null, error: (err as Error).message };
 		}
 	}
@@ -66,7 +77,7 @@ export class CrDetailComponent implements OnInit {
 	}
 
 	get canReject(): boolean {
-		return this.detail?.status === 'PENDING_APPROVAL';
+		return this.canApprove;
 	}
 
 	fmt(amount: number): string {

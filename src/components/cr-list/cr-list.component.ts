@@ -1,10 +1,11 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CrApiService } from '../../api/cr-api.service';
 import { SessionService } from '../../session/session.service';
 import { CrStatus, CrSummary } from '../../models/cr.models';
 import { idle, loading, ViewState } from '../../common/view-state';
 import { formatMoney } from '../../common/money.util';
+import { I18nService } from '../../common/i18n.service';
 
 /**
  * Change Request LIST page. Loads the caller's CRs and renders loading / loaded / empty / error
@@ -18,13 +19,14 @@ import { formatMoney } from '../../common/money.util';
 	templateUrl: './cr-list.component.html',
 })
 export class CrListComponent implements OnInit {
+	@Input() selectedId: string | null = null;
 	@Output() select = new EventEmitter<string>();
 
 	state: ViewState<CrSummary[]> = idle();
 	statusFilter: CrStatus | 'ALL' = 'ALL';
 	readonly statuses: (CrStatus | 'ALL')[] = ['ALL', 'DRAFT', 'SUBMITTED', 'PENDING_APPROVAL', 'APPROVED', 'APPLIED', 'REJECTED', 'CANCELLED'];
 
-	constructor(private readonly api: CrApiService, private readonly session: SessionService) {}
+	constructor(private readonly api: CrApiService, private readonly session: SessionService, public readonly i18n: I18nService) {}
 
 	ngOnInit(): void {
 		void this.load();
@@ -52,6 +54,29 @@ export class CrListComponent implements OnInit {
 			return rows;
 		}
 		return rows.filter((cr) => cr.status === this.statusFilter);
+	}
+
+	get tabStopId(): string | undefined {
+		const rows = this.visibleRows;
+		return (rows.find((cr) => cr.id === this.selectedId) ?? rows[0])?.id;
+	}
+
+	onRowKeydown(event: KeyboardEvent, id: string): void {
+		if (event.key === 'Enter' || event.key === ' ') {
+			event.preventDefault();
+			this.select.emit(id);
+			return;
+		}
+		const row = event.currentTarget as HTMLElement;
+		const targets: Record<string, Element | null | undefined> = {
+			ArrowDown: row.nextElementSibling,
+			ArrowUp: row.previousElementSibling,
+			Home: row.parentElement?.firstElementChild,
+			End: row.parentElement?.lastElementChild,
+		};
+		if (!(event.key in targets)) return;
+		event.preventDefault();
+		(targets[event.key] as HTMLElement | null)?.focus();
 	}
 
 	formatDelta(cr: CrSummary): string {

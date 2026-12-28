@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CrListComponent } from '../components/cr-list/cr-list.component';
 import { CrDetailComponent } from '../components/cr-detail/cr-detail.component';
+import { PaneResizerComponent } from '../components/pane-resizer/pane-resizer.component';
+import { I18nService } from '../common/i18n.service';
 import { SessionService } from '../session/session.service';
 import { users } from '../api/fixtures';
 
@@ -15,7 +17,7 @@ import { users } from '../api/fixtures';
 @Component({
 	selector: 'app-root',
 	standalone: true,
-	imports: [CommonModule, CrListComponent, CrDetailComponent],
+	imports: [CommonModule, CrListComponent, CrDetailComponent, PaneResizerComponent],
 	templateUrl: './app.component.html',
 })
 export class AppComponent {
@@ -23,8 +25,12 @@ export class AppComponent {
 	readonly userKeys = Object.keys(users);
 	selectedId: string | null = 'CR-1';
 	show = true;
+	readonly minListWidth = 260;
+	readonly maxListWidth = 640;
+	readonly defaultListWidth = 340;
+	listWidth = this.defaultListWidth;
 
-	constructor(public readonly session: SessionService) {}
+	constructor(public readonly session: SessionService, public readonly i18n: I18nService) {}
 
 	switchUser(key: string): void {
 		this.session.user = users[key];

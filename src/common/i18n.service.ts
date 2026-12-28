@@ -1,0 +1,112 @@
+import { Injectable } from '@angular/core';
+import { CrStatus } from '../models/cr.models';
+
+export type Lang = 'en' | 'ar';
+
+const en = {
+	pageTitle: 'Change Request Review',
+	switchLanguage: 'العربية',
+	actingAs: 'Acting as:',
+	resizeList: 'Resize the list',
+	listTitle: 'Change Requests',
+	status: 'Status',
+	title: 'Title',
+	delta: 'Delta',
+	loadingList: 'Loading change requests…',
+	listError: "Couldn't load change requests:",
+	listEmpty: 'No change requests to show.',
+	noMatch: 'No change requests with this status',
+	retry: 'Retry',
+	loadingDetail: 'Loading change request…',
+	detailError: "Couldn't load this change request:",
+	proposedChanges: 'Proposed changes',
+	change: 'Change',
+	before: 'Before',
+	after: 'After',
+	timeline: 'Timeline',
+	approve: 'Approve',
+	reject: 'Reject',
+	rejectReason: 'Reason for rejection',
+	reasonRequired: 'Please enter a reason.',
+	readOnly: 'You have read-only access.',
+	noAction: 'This request needs no action.',
+};
+
+export type TextKey = keyof typeof en;
+
+const ar: Record<TextKey, string> = {
+	pageTitle: 'مراجعة طلبات التغيير',
+	switchLanguage: 'English',
+	actingAs: 'المستخدم:',
+	resizeList: 'تغيير عرض القائمة',
+	listTitle: 'طلبات التغيير',
+	status: 'الحالة',
+	title: 'العنوان',
+	delta: 'الفرق',
+	loadingList: 'جارٍ تحميل طلبات التغيير…',
+	listError: 'تعذّر تحميل طلبات التغيير:',
+	listEmpty: 'لا توجد طلبات تغيير.',
+	noMatch: 'لا توجد طلبات بهذه الحالة',
+	retry: 'إعادة المحاولة',
+	loadingDetail: 'جارٍ تحميل طلب التغيير…',
+	detailError: 'تعذّر تحميل طلب التغيير:',
+	proposedChanges: 'التغييرات المقترحة',
+	change: 'التغيير',
+	before: 'قبل',
+	after: 'بعد',
+	timeline: 'السجل الزمني',
+	approve: 'موافقة',
+	reject: 'رفض',
+	rejectReason: 'سبب الرفض',
+	reasonRequired: 'يرجى إدخال السبب.',
+	readOnly: 'لديك صلاحية القراءة فقط.',
+	noAction: 'هذا الطلب لا يحتاج إلى إجراء.',
+};
+
+const arStatuses: Record<CrStatus | 'ALL', string> = {
+	ALL: 'الكل',
+	DRAFT: 'مسودة',
+	SUBMITTED: 'تم التقديم',
+	PENDING_APPROVAL: 'بانتظار الموافقة',
+	APPROVED: 'تمت الموافقة',
+	APPLIED: 'مطبّق',
+	REJECTED: 'مرفوض',
+	CANCELLED: 'ملغى',
+};
+
+const arCodes: Record<string, string> = {
+	...arStatuses,
+	CREATE: 'إنشاء',
+	SUBMIT: 'تقديم',
+	SEND_FOR_APPROVAL: 'إرسال للموافقة',
+	APPROVE: 'موافقة',
+	REJECT: 'رفض',
+	APPLY: 'تطبيق',
+	added: 'مضاف',
+	removed: 'محذوف',
+	changed: 'متغيّر',
+	unchanged: 'بدون تغيير',
+};
+
+@Injectable({ providedIn: 'root' })
+export class I18nService {
+	lang: Lang = 'en';
+
+	get isRtl(): boolean {
+		return this.lang === 'ar';
+	}
+
+	t(key: TextKey): string {
+		return this.lang === 'ar' ? ar[key] : en[key];
+	}
+
+	code(value: string): string {
+		return this.lang === 'ar' ? arCodes[value] ?? value : value;
+	}
+
+	toggle(): void {
+		this.lang = this.lang === 'en' ? 'ar' : 'en';
+		document.documentElement.lang = this.lang;
+		document.documentElement.dir = this.isRtl ? 'rtl' : 'ltr';
+	}
+}
