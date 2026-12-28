@@ -37,8 +37,11 @@ export class AppComponent {
 		this.reload();
 	}
 
-	onSelect(id: string): void {
+	onSelect(id: string, detailPane: HTMLElement): void {
 		this.selectedId = id;
+		if (window.matchMedia('(max-width: 760px)').matches) {
+			detailPane.scrollIntoView();
+		}
 	}
 
 	/** Destroy + recreate the panes so they re-load as the newly selected user. */

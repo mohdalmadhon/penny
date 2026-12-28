@@ -4,7 +4,7 @@ import { CrApiService } from '../../api/cr-api.service';
 import { SessionService } from '../../session/session.service';
 import { CrStatus, CrSummary } from '../../models/cr.models';
 import { idle, loading, ViewState } from '../../common/view-state';
-import { formatMoney } from '../../common/money.util';
+import { formatSignedMoney } from '../../common/money.util';
 import { I18nService } from '../../common/i18n.service';
 
 /**
@@ -80,7 +80,6 @@ export class CrListComponent implements OnInit {
 	}
 
 	formatDelta(cr: CrSummary): string {
-		const sign = cr.delta > 0 ? '+': cr.delta < 0 ? '-': '';
-		return (sign + formatMoney(Math.abs(cr.delta), cr.currency));
+		return formatSignedMoney(cr.delta, cr.currency);
 	}
 }

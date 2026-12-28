@@ -6,7 +6,7 @@ import { SessionService } from '../../session/session.service';
 import { CrDetail, CrStatus, TimelineEntry } from '../../models/cr.models';
 import { idle, loading, ViewState } from '../../common/view-state';
 import { computeDiff, DiffRow } from '../diff.util';
-import { formatMoney } from '../../common/money.util';
+import { formatMoney, formatSignedMoney } from '../../common/money.util';
 import { canApprovePolicy } from '../../common/permissions';
 import { I18nService } from '../../common/i18n.service';
 /**
@@ -94,6 +94,10 @@ export class CrDetailComponent implements OnInit, OnChanges {
 
 	fmt(amount: number): string {
 		return this.detail ? formatMoney(amount, this.detail.currency) : String(amount);
+	}
+
+	fmtDelta(cr: CrDetail): string {
+		return formatSignedMoney(cr.delta, cr.currency);
 	}
 
 	async approve(): Promise<void> {

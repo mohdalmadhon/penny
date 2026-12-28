@@ -1,4 +1,5 @@
 <header class="app-header">
+	<h1 class="visually-hidden">{{ i18n.t('pageTitle') }}</h1>
 	<svg class="app-header__logo" width="136" height="38" viewBox="0 0 136 38" role="img" aria-label="Penny">
 		<path
 			d="M14.227 0C10.7258 0 7.56612 1.49178 5.44829 4.10679V0.45631H0V37.9966H5.44829V24.0967C7.56612 26.7117 10.7941 28.2561 14.227 28.2561C17.7966 28.2561 21.1441 26.7994 23.6548 24.1318C26.1825 21.4641 27.566 17.9014 27.566 14.0929C27.566 10.3547 26.1825 6.8271 23.6548 4.15944C21.11 1.47423 17.7625 0 14.227 0ZM14.1758 5.01941C19.0263 5.01941 22.8179 8.98579 22.8179 14.0403C22.8179 19.0773 18.9409 23.1665 14.1758 23.1665C9.35944 23.1665 5.44829 19.0773 5.44829 14.0403C5.43121 9.16129 9.42776 5.01941 14.1758 5.01941Z"
@@ -34,10 +35,8 @@
 	</button>
 </header>
 
-<h1 class="visually-hidden">{{ i18n.t('pageTitle') }}</h1>
-
 <main class="app-layout" *ngIf="show" [style.--list-width.px]="listWidth">
-	<app-cr-list [selectedId]="selectedId" (select)="onSelect($event)"></app-cr-list>
+	<app-cr-list [selectedId]="selectedId" (select)="onSelect($event, detailPane)"></app-cr-list>
 	<app-pane-resizer
 		[(width)]="listWidth"
 		[min]="minListWidth"
@@ -46,7 +45,9 @@
 		[rtl]="i18n.isRtl"
 		[label]="i18n.t('resizeList')"
 	></app-pane-resizer>
-	<app-cr-detail *ngIf="selectedId" [id]="selectedId"></app-cr-detail>
+	<div #detailPane class="app-detail">
+		<app-cr-detail *ngIf="selectedId" [id]="selectedId"></app-cr-detail>
+	</div>
 </main>
 
 <footer class="app-footer">

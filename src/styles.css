@@ -137,7 +137,7 @@ h3 {
 	width: 4px;
 	height: 44px;
 	border-radius: 2px;
-	background: #bcc0c4;
+	background: #7d858f;
 	transform: translate(-50%, -50%);
 }
 .pane-resizer:hover::after,
@@ -170,7 +170,7 @@ button:disabled {
 select,
 textarea {
 	padding: 0.4rem 0.6rem;
-	border: 1px solid #bcc0c4;
+	border: 1px solid #3f4f63;
 	border-radius: 10px;
 	background: #fff;
 	color: var(--navy);
@@ -299,7 +299,11 @@ textarea {
 .cr-list__row[data-status='CANCELLED']::before {
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23801431' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E");
 }
+.cr-list__no-match p {
+	margin: 0 0 0.75rem;
+}
 .cr-list__id {
+	white-space: nowrap;
 	grid-area: id;
 	font-size: 0.8rem;
 	color: var(--muted);
@@ -349,10 +353,12 @@ textarea {
 	color: var(--burgundy);
 }
 
+.app-detail {
+	background: var(--beige);
+}
 app-cr-detail {
 	display: block;
 	container-type: inline-size;
-	background: var(--beige);
 }
 .cr-detail {
 	max-width: 1500px;
@@ -405,6 +411,7 @@ app-cr-detail {
 }
 .cr-progress {
 	display: flex;
+	align-items: center;
 	gap: 0.4rem;
 	flex-basis: 100%;
 }
@@ -412,7 +419,11 @@ app-cr-detail {
 	width: 34px;
 	height: 6px;
 	border-radius: 999px;
-	background: #4a5a6e;
+	background: #7d8a9b;
+}
+.cr-progress__label {
+	margin-inline-start: 0.4rem;
+	font-size: 0.85rem;
 }
 .cr-progress__step--done {
 	background: #fff;
@@ -446,6 +457,9 @@ app-cr-detail {
 	font-size: 0.8rem;
 	font-weight: 400;
 	color: var(--muted);
+}
+.cr-diff__sku {
+	white-space: nowrap;
 }
 .cr-diff__badge::first-letter {
 	text-transform: uppercase;
@@ -511,7 +525,6 @@ app-cr-detail {
 	color: var(--muted);
 }
 .cr-actions__reject {
-	max-width: 640px;
 	margin-bottom: 0.75rem;
 }
 .cr-actions__reject label {
@@ -525,14 +538,14 @@ app-cr-detail {
 	width: 100%;
 	height: 120px;
 	padding: 0.8rem 1rem;
-	border: 1.5px solid #d8d0c2;
+	border: 1.5px solid #857d6d;
 	border-radius: 14px;
 	background: #faf8f5;
 	line-height: 1.5;
 	resize: none;
 }
 .cr-actions__reason::placeholder {
-	color: #6b778c;
+	color: #5e6c84;
 }
 .cr-actions__reason:hover {
 	border-color: #99bfc1;
@@ -604,12 +617,127 @@ app-cr-detail {
 	.pane-resizer {
 		display: none;
 	}
+	.app-detail {
+		min-height: 100vh;
+	}
+	.app-header,
+	.app-footer {
+		padding-inline: 1rem;
+	}
+	.cr-list {
+		padding: 1.25rem 1rem 2rem;
+	}
+	.cr-detail {
+		padding: 1rem;
+	}
 }
 
-@container (min-width: 880px) {
+@media (max-width: 760px), (pointer: coarse) {
+	select,
+	textarea {
+		font-size: 1rem;
+	}
+	select,
+	button {
+		min-height: 44px;
+	}
+}
+
+@media (min-width: 761px) and (pointer: coarse) {
+	.app-layout {
+		grid-template-columns: min(var(--list-width), 60vw) 24px minmax(0, 1fr);
+	}
+	.pane-resizer::after {
+		width: 6px;
+		height: 64px;
+	}
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+	.app-layout {
+		grid-template-columns: min(var(--list-width), 45vw) 24px minmax(0, 1fr);
+	}
+	.cr-detail {
+		padding: 1rem;
+	}
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+@container (max-width: 560px) {
+	.cr-detail__header {
+		padding: 1.25rem;
+	}
+	.cr-detail__header::after {
+		width: 80px;
+		height: 55px;
+	}
+	.cr-detail__header h2 {
+		flex-basis: 100%;
+		padding-inline-end: 72px;
+		font-size: 1.4rem;
+	}
+	.cr-detail__totals {
+		font-size: 1rem;
+	}
+	.cr-diff,
+	.cr-timeline,
+	.cr-actions {
+		margin-top: 1rem;
+		padding: 1rem;
+	}
+	.cr-diff__table,
+	.cr-diff__table tbody {
+		display: block;
+	}
+	.cr-diff__table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	.cr-diff__row {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.6rem;
+		margin-top: 0.6rem;
+		padding: 0.8rem;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+	}
+	.cr-diff__table .cr-diff__row td {
+		padding: 0;
+		border: 0;
+	}
+	.cr-diff__sku {
+		font-weight: 600;
+	}
+	.cr-diff__kind {
+		justify-self: end;
+	}
+	.cr-diff__value::before {
+		content: attr(data-label);
+		display: block;
+		font-size: 0.8rem;
+		color: var(--muted);
+	}
+	.cr-actions__buttons > * {
+		flex: 1;
+	}
+	.cr-actions__reject-btn {
+		flex: 1;
+	}
+}
+
+@container (min-width: 800px) {
 	.cr-detail {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) 340px;
+		grid-template-columns: minmax(0, 1fr) clamp(250px, 32cqi, 340px);
 		grid-template-rows: auto auto 1fr;
 		column-gap: 1.25rem;
 		align-items: start;

@@ -9,3 +9,8 @@ export function formatMoney(amount: number, currency: string): string {
 	const withSep = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 	return `${currency} ${withSep}.${frac}`;
 }
+
+export function formatSignedMoney(amount: number, currency: string): string {
+	const sign = amount > 0 ? '+' : amount < 0 ? '-' : '';
+	return sign + formatMoney(Math.abs(amount), currency);
+}

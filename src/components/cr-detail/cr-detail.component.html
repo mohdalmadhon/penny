@@ -8,49 +8,48 @@
 
 	<ng-container *ngIf="state.status === 'loaded' && detail as cr">
 		<header class="cr-detail__header">
-			<h2 dir="auto">{{ cr.title }}</h2>
+			<h2>
+				<bdi>{{ cr.title }}</bdi>
+			</h2>
 			<span class="cr-status" [attr.data-status]="cr.status">{{ i18n.code(cr.status) }}</span>
 			<p class="cr-detail__totals">
 				<bdi dir="ltr">{{ fmt(cr.baselineTotal) }} → {{ fmt(cr.newTotal) }}</bdi>
-				<strong class="cr-detail__delta" dir="ltr">(Δ {{ fmt(cr.delta) }})</strong>
+				<strong class="cr-detail__delta" dir="ltr">(Δ {{ fmtDelta(cr) }})</strong>
 			</p>
-			<div
-				*ngIf="stepIndex >= 0"
-				class="cr-progress"
-				role="img"
-				[attr.aria-label]="i18n.t('status') + ': ' + (stepIndex + 1) + ' / ' + steps.length"
-			>
+			<div *ngIf="stepIndex >= 0" class="cr-progress">
 				<span
 					*ngFor="let step of steps; let i = index"
 					class="cr-progress__step"
+					aria-hidden="true"
 					[class.cr-progress__step--done]="i < stepIndex"
 					[class.cr-progress__step--current]="i === stepIndex"
 				></span>
+				<span class="cr-progress__label">{{ i18n.t('step') }} {{ stepIndex + 1 }} {{ i18n.t('of') }} {{ steps.length }}</span>
 			</div>
 		</header>
 
 		<!-- Diff / preview panel -->
 		<section class="cr-diff">
 			<h3>{{ i18n.t('proposedChanges') }}</h3>
-			<table class="cr-diff__table">
-				<thead>
-					<tr>
-						<th>SKU</th>
-						<th>{{ i18n.t('change') }}</th>
-						<th>{{ i18n.t('before') }}</th>
-						<th>{{ i18n.t('after') }}</th>
+			<table class="cr-diff__table" role="table">
+				<thead role="rowgroup">
+					<tr role="row">
+						<th role="columnheader">SKU</th>
+						<th role="columnheader">{{ i18n.t('change') }}</th>
+						<th role="columnheader">{{ i18n.t('before') }}</th>
+						<th role="columnheader">{{ i18n.t('after') }}</th>
 					</tr>
 				</thead>
-				<tbody>
-					<tr *ngFor="let row of diff" class="cr-diff__row" [attr.data-kind]="row.kind">
-						<td>{{ row.sku }}</td>
-						<td class="cr-diff__kind">
+				<tbody role="rowgroup">
+					<tr *ngFor="let row of diff" class="cr-diff__row" role="row" [attr.data-kind]="row.kind">
+						<td role="cell" class="cr-diff__sku">{{ row.sku }}</td>
+						<td role="cell" class="cr-diff__kind">
 							<span class="cr-diff__badge">{{ i18n.code(row.kind) }}</span>
 						</td>
-						<td>
+						<td role="cell" class="cr-diff__value" [attr.data-label]="i18n.t('before')">
 							<bdi dir="ltr">{{ row.baseline ? row.baseline.quantity + ' × ' + fmt(row.baseline.unitPrice) : '—' }}</bdi>
 						</td>
-						<td>
+						<td role="cell" class="cr-diff__value" [attr.data-label]="i18n.t('after')">
 							<bdi dir="ltr">{{ row.proposed ? row.proposed.quantity + ' × ' + fmt(row.proposed.unitPrice) : '—' }}</bdi>
 						</td>
 					</tr>

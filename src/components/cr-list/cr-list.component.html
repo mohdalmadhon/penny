@@ -3,7 +3,7 @@
 		<h2>{{ i18n.t('listTitle') }}</h2>
 		<label>
 			{{ i18n.t('status') }}
-			<select class="cr-list__filter" [value]="statusFilter" (change)="onFilterChange($any($event.target).value)">
+			<select #filter class="cr-list__filter" [value]="statusFilter" (change)="onFilterChange($any($event.target).value)">
 				<option *ngFor="let s of statuses" [value]="s">{{ i18n.code(s) }}</option>
 			</select>
 		</label>
@@ -45,7 +45,8 @@
 		</tbody>
 	</table>
 
-	<p *ngIf="state.status === 'loaded' && visibleRows.length === 0" class="cr-list__no-match" role="status">
-		{{ i18n.t('noMatch') }}
-	</p>
+	<div *ngIf="state.status === 'loaded' && visibleRows.length === 0" class="cr-list__no-match">
+		<p role="status">{{ i18n.t('noMatch') }}</p>
+		<button type="button" class="cr-list__show-all" (click)="onFilterChange('ALL'); filter.focus()">{{ i18n.t('showAll') }}</button>
+	</div>
 </section>
