@@ -90,7 +90,7 @@
 				{{ i18n.t(completedAction === 'approve' ? 'approved' : 'rejected') }}
 			</p>
 			<p *ngIf="!canApprove && !completedAction" class="cr-actions__hint">
-				{{ i18n.t(cr.status === 'PENDING_APPROVAL' ? 'readOnly' : 'noAction') }}
+				{{ i18n.t(blockedReason) }}
 			</p>
 
 			<h3 *ngIf="canApprove">{{ i18n.t('yourDecision') }}</h3>

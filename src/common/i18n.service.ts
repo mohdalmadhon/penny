@@ -47,6 +47,7 @@ const en = {
 	reasonPlaceholder: 'Explain why you are rejecting this request',
 	reasonRequired: 'Please enter a reason.',
 	readOnly: 'You have read-only access.',
+	ownOnly: 'You can only approve or reject your own requests.',
 	noAction: 'This request needs no action.',
 };
 
@@ -94,6 +95,7 @@ const ar: Record<TextKey, string> = {
 	reasonPlaceholder: 'اشرح سبب رفض هذا الطلب',
 	reasonRequired: 'يرجى إدخال السبب.',
 	readOnly: 'لديك صلاحية القراءة فقط.',
+	ownOnly: 'يمكنك الموافقة على طلباتك أو رفضها فقط.',
 	noAction: 'هذا الطلب لا يحتاج إلى إجراء.',
 };
 

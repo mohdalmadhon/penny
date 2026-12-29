@@ -161,6 +161,24 @@ describe('CrDetailComponent', () => {
 			expect(find(fixture, '.cr-actions__hint')?.textContent).toContain('read-only');
 		});
 
+		it('lets a user with own-only permission act on a request they created', async () => {
+			const alice = { id: 'alice', orgCode: 'org-alpha', policies: ['cr_r_o', 'cr_a_u'] };
+			const fixture = await render(alice, 'CR-1');
+			expect(button(fixture, '.cr-actions__approve')?.disabled).toBe(false);
+			expect(find(fixture, '.cr-actions__reject-btn')).not.toBeNull();
+		});
+
+		it('stops a user with own-only permission on a request from someone else', async () => {
+			const zed = { id: 'zed', orgCode: 'org-alpha', policies: ['cr_r_o', 'cr_a_u'] };
+			const fixture = await render(zed, 'CR-1');
+			const approve = jest.spyOn(TestBed.inject(CrApiService), 'approve');
+			expect(button(fixture, '.cr-actions__approve')?.disabled).toBe(true);
+			expect(find(fixture, '.cr-actions__reject-btn')).toBeNull();
+			expect(find(fixture, '.cr-actions__hint')?.textContent).toContain('your own requests');
+			await fixture.componentInstance.approve();
+			expect(approve).not.toHaveBeenCalled();
+		});
+
 		it.each(['CR-2', 'CR-3'])('does not let an approver act on %s, which is not pending', async (id) => {
 			const fixture = await render(users.approver, id);
 			expect(button(fixture, '.cr-actions__approve')?.disabled).toBe(true);

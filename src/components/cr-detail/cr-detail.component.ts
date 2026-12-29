@@ -7,9 +7,9 @@ import { CrDetail, CrStatus, TimelineEntry } from '../../models/cr.models';
 import { idle, loading, ViewState } from '../../common/view-state';
 import { computeDiff, DiffRow } from '../diff.util';
 import { formatMoney, formatSignedMoney } from '../../common/money.util';
-import { canApprovePolicy } from '../../common/permissions';
+import { canApprovePolicy, canApproveRequest } from '../../common/permissions';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
-import { I18nService } from '../../common/i18n.service';
+import { I18nService, TextKey } from '../../common/i18n.service';
 
 type CrAction = 'approve' | 'reject';
 
@@ -93,11 +93,16 @@ export class CrDetailComponent implements OnInit, OnChanges {
 
 	/** Whether the current user may approve the loaded CR. */
 	get canApprove(): boolean {
-		return this.detail?.status === 'PENDING_APPROVAL' && canApprovePolicy(this.session.user);
+		return this.detail?.status === 'PENDING_APPROVAL' && canApproveRequest(this.session.user, this.detail);
 	}
 
 	get canReject(): boolean {
 		return this.canApprove;
+	}
+
+	get blockedReason(): TextKey {
+		if (this.detail?.status !== 'PENDING_APPROVAL') return 'noAction';
+		return canApprovePolicy(this.session.user) ? 'ownOnly' : 'readOnly';
 	}
 
 	fmt(amount: number): string {
