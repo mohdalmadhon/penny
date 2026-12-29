@@ -106,7 +106,13 @@ describe('CrDetailComponent', () => {
 			const fixture = await render(users.approver, 'CR-1');
 			expect(texts(fixture, '.cr-diff__sku')).toEqual(['SKU-A', 'SKU-B']);
 			expect(texts(fixture, '.cr-diff__kind')).toEqual(['changed', 'unchanged']);
-			expect(texts(fixture, '.cr-diff__value')).toEqual(['10 × USD 500.00', '11 × USD 500.00', '30 × USD 100.00', '30 × USD 100.00']);
+			expect(texts(fixture, '.cr-diff__value > bdi')).toEqual(['10 × USD 500.00', '11 × USD 500.00', '30 × USD 100.00', '30 × USD 100.00']);
+		});
+
+		it('shows a new supplier as a change, with both descriptions', async () => {
+			const fixture = await render(users.approver, 'CR-2');
+			expect(texts(fixture, '.cr-diff__kind')).toEqual(['changed']);
+			expect(texts(fixture, '.cr-diff__description')).toEqual(['Widget B', 'Widget B (new supplier)']);
 		});
 
 		it('shows a dash for the missing side of added and removed lines', async () => {
@@ -120,7 +126,7 @@ describe('CrDetailComponent', () => {
 			};
 			fixture.detectChanges();
 			expect(texts(fixture, '.cr-diff__kind')).toEqual(['removed', 'added']);
-			expect(texts(fixture, '.cr-diff__value')).toEqual(['10 × USD 500.00', '—', '—', '2 × USD 50.00']);
+			expect(texts(fixture, '.cr-diff__value > bdi')).toEqual(['10 × USD 500.00', '—', '—', '2 × USD 50.00']);
 		});
 	});
 

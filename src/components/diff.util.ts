@@ -28,8 +28,8 @@ export function computeDiff(baseline: LineItem[], proposed: LineItem[]): DiffRow
 			continue;
 		}
 
-		// detect if quantity or price changes
-		const changed = (b.unitPrice !== p.unitPrice) || (b.quantity !== p.quantity);
+		// detect if quantity, price or description changes
+		const changed = b.unitPrice !== p.unitPrice || b.quantity !== p.quantity || b.description !== p.description;
 		rows.push({ sku: b.sku, kind: changed ? 'changed' : 'unchanged', baseline: b, proposed: p });
 	}
 

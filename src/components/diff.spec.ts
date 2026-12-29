@@ -27,6 +27,11 @@ describe('computeDiff', () => {
 		expect(rows.find((r) => r.sku === 'SKU-A')?.kind).toBe('changed');
 	});
 
+	it('detects a description-only change as changed', () => {
+		const rows = computeDiff(base, [base[0], { ...base[1], description: 'Widget B (new supplier)' }]);
+		expect(rows.find((r) => r.sku === 'SKU-B')?.kind).toBe('changed');
+	});
+
 	it('reports identical lines as unchanged', () => {
 		expect(computeDiff(base, base).map((r) => r.kind)).toEqual(['unchanged', 'unchanged']);
 	});

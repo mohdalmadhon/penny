@@ -461,6 +461,13 @@ app-cr-detail {
 .cr-diff__sku {
 	white-space: nowrap;
 }
+.cr-diff__description {
+	display: block;
+	margin-top: 0.15rem;
+	font-size: 0.8rem;
+	color: var(--muted);
+	overflow-wrap: anywhere;
+}
 .cr-diff__badge::first-letter {
 	text-transform: uppercase;
 }

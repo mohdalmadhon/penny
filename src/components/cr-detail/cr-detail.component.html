@@ -48,9 +48,15 @@
 						</td>
 						<td role="cell" class="cr-diff__value" [attr.data-label]="i18n.t('before')">
 							<bdi dir="ltr">{{ row.baseline ? row.baseline.quantity + ' × ' + fmt(row.baseline.unitPrice) : '—' }}</bdi>
+							<span *ngIf="row.baseline" class="cr-diff__description"
+								><bdi>{{ row.baseline.description }}</bdi></span
+							>
 						</td>
 						<td role="cell" class="cr-diff__value" [attr.data-label]="i18n.t('after')">
 							<bdi dir="ltr">{{ row.proposed ? row.proposed.quantity + ' × ' + fmt(row.proposed.unitPrice) : '—' }}</bdi>
+							<span *ngIf="row.proposed" class="cr-diff__description"
+								><bdi>{{ row.proposed.description }}</bdi></span
+							>
 						</td>
 					</tr>
 				</tbody>

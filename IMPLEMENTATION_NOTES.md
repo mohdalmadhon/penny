@@ -11,6 +11,10 @@
   - **Cause:** `computeDiff` only checked if the price had changed.
   - **Fix:** it now checks both the price and the quantity.
 
+- **A changed supplier showed as "unchanged"** (`src/components/diff.util.ts`, `src/components/cr-detail/cr-detail.component.html`)
+  - **Cause:** `computeDiff` ignored the description, and the page never showed it. In CR-2 only the description changes ("Widget B" to "Widget B (new supplier)"), so the approver could not see the change.
+  - **Fix:** a different description now counts as a change, and the description is shown under Before and After.
+
 - **List Filter does work now** (`src/components/cr-list/cr-list-component.ts`)
   - **Cause** `visibleRows` function always returned all the rows avilable
   - **fix** now it filter by status or return all if selected
@@ -43,7 +47,7 @@ template. -->
 ## 5. Assumptions
 <!-- Where the requirements left room for interpretation, the calls you made and why. -->
 
--
+- A line counts as changed if its price, quantity or description is different, because a new supplier matters to the approver even when the total stays the same.
 
 ## 6. Where I used AI
 -
