@@ -36,7 +36,7 @@
 </header>
 
 <main class="app-layout" *ngIf="show" [style.--list-width.px]="listWidth">
-	<app-cr-list #list [selectedId]="selectedId" (select)="onSelect($event, detailPane)"></app-cr-list>
+	<app-cr-list #list [selectedId]="selectedId" (loaded)="onListLoaded($event)" (select)="onSelect($event, detailPane)"></app-cr-list>
 	<app-pane-resizer
 		[(width)]="listWidth"
 		[min]="minListWidth"

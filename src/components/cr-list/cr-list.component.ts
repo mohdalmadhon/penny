@@ -21,6 +21,7 @@ import { I18nService } from '../../common/i18n.service';
 export class CrListComponent implements OnInit {
 	@Input() selectedId: string | null = null;
 	@Output() select = new EventEmitter<string>();
+	@Output() loaded = new EventEmitter<CrSummary[]>();
 
 	state: ViewState<CrSummary[]> = idle();
 	statusFilter: CrStatus | 'ALL' = 'ALL';
@@ -37,6 +38,7 @@ export class CrListComponent implements OnInit {
 		try {
 			const rows = await this.api.listChangeRequests(this.session.user);
 			this.state = { status: rows.length ? 'loaded' : 'empty', data: rows };
+			this.loaded.emit(rows);
 		} catch (err) {
 			this.state = { status: 'error', data: null, error: (err as Error).message };
 		}

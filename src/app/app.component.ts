@@ -6,6 +6,7 @@ import { PaneResizerComponent } from '../components/pane-resizer/pane-resizer.co
 import { I18nService } from '../common/i18n.service';
 import { SessionService } from '../session/session.service';
 import { users } from '../api/fixtures';
+import { CrSummary } from '../models/cr.models';
 
 /**
  * Demo app shell that hosts the list + detail screens so you can click through the UI in a browser
@@ -33,8 +34,16 @@ export class AppComponent {
 	constructor(public readonly session: SessionService, public readonly i18n: I18nService) {}
 
 	switchUser(key: string): void {
-		this.session.user = users[key];
+		const user = users[key];
+		if (user.orgCode !== this.session.user.orgCode) {
+			this.selectedId = null;
+		}
+		this.session.user = user;
 		this.reload();
+	}
+
+	onListLoaded(rows: CrSummary[]): void {
+		this.selectedId ??= rows[0]?.id ?? null;
 	}
 
 	onSelect(id: string, detailPane: HTMLElement): void {

@@ -14,7 +14,10 @@
 - **List Filter does work now** (`src/components/cr-list/cr-list-component.ts`)
   - **Cause** `visibleRows` function always returned all the rows avilable
   - **fix** now it filter by status or return all if selected
--
+
+- **Switching to a user from another org showed an error** (`src/app/app.component.ts`)
+  - **Cause:** the page kept the old request (CR-1) selected after switching users. CR-1 belongs to `org-alpha`, so the API answered "Not found" for a user from `org-beta`. Retry asked for the same request again, so it always failed.
+  - **Fix:** when the org changes, the selection is cleared, and the first request in the new user's list is opened. Switching between users in the same org keeps the open request.
 
 ### Features Added
 - **Message when the filter has no results** (`src/components/cr-list/cr-list.component.html`)

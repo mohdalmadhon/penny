@@ -29,6 +29,16 @@ function openRequest(fixture: Fixture, index: number): void {
 	fixture.detectChanges();
 }
 
+async function switchUser(fixture: Fixture, key: string): Promise<void> {
+	const select = find(fixture, '.user-switch__select') as HTMLSelectElement;
+	select.value = key;
+	select.dispatchEvent(new Event('change'));
+	fixture.detectChanges();
+	await settle(fixture);
+	await settle(fixture);
+	await settle(fixture);
+}
+
 function approve(fixture: Fixture): void {
 	find(fixture, '.cr-actions__approve')?.click();
 	fixture.detectChanges();
@@ -68,14 +78,24 @@ describe('AppComponent', () => {
 		expect(statuses(fixture)[0]).toBe('APPROVED');
 	});
 
+	it('opens a request the user can see after switching to another org', async () => {
+		const fixture = await render();
+		await switchUser(fixture, 'otherOrg');
+		expect(find(fixture, '.cr-detail__error')).toBeNull();
+		expect(find(fixture, '.cr-detail h2')?.textContent).toContain('Beta org change');
+		expect(find(fixture, '.cr-list__row')?.getAttribute('aria-selected')).toBe('true');
+	});
+
+	it('keeps the open request when switching to a user in the same org', async () => {
+		const fixture = await render();
+		openRequest(fixture, 1);
+		await switchUser(fixture, 'viewer');
+		expect(find(fixture, '.cr-detail h2')?.textContent).toContain('Replace SKU-B supplier');
+	});
+
 	it('removes the actions after switching to a viewer', async () => {
 		const fixture = await render();
-		const select = find(fixture, '.user-switch__select') as HTMLSelectElement;
-		select.value = 'viewer';
-		select.dispatchEvent(new Event('change'));
-		fixture.detectChanges();
-		await settle(fixture);
-		await settle(fixture);
+		await switchUser(fixture, 'viewer');
 		expect((find(fixture, '.cr-actions__approve') as HTMLButtonElement).disabled).toBe(true);
 		expect(find(fixture, '.cr-actions__reject-btn')).toBeNull();
 	});
